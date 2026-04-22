@@ -102,6 +102,9 @@ class PushUpTracker {
         // Calculate annual target
         const annualTarget = this.DAILY_GOAL * totalDaysInYear;
         
+        // Calculate on-target goal (where you should be by now)
+        const onTargetGoal = this.DAILY_GOAL * daysElapsed;
+        
         // Get year total
         const yearData = this.getYearData(now);
         const yearTotal = yearData.reduce((sum, val) => sum + val, 0);
@@ -109,13 +112,31 @@ class PushUpTracker {
         // Calculate percentage
         const percentage = Math.min((yearTotal / annualTarget) * 100, 100);
         
+        // Determine if on target, ahead, or behind
+        const difference = yearTotal - onTargetGoal;
+        let statusEmoji = '';
+        let statusColor = '';
+        
+        if (difference >= 0) {
+            statusEmoji = '✅';
+            statusColor = 'var(--primary-color)';
+        } else {
+            statusEmoji = '⚠️';
+            statusColor = '#ff9800';
+        }
+        
         // Update display
         document.getElementById('annualTarget').textContent = annualTarget.toLocaleString();
         document.getElementById('annualCurrent').textContent = yearTotal.toLocaleString();
+        document.getElementById('onTargetGoal').textContent = onTargetGoal.toLocaleString();
         document.getElementById('annualPercentage').textContent = percentage.toFixed(1) + '%';
         document.getElementById('annualProgressFill').style.width = `${percentage}%`;
         document.getElementById('daysElapsed').textContent = daysElapsed;
         document.getElementById('daysRemaining').textContent = daysRemaining;
+        
+        const targetStatus = document.getElementById('targetStatus');
+        targetStatus.textContent = statusEmoji;
+        targetStatus.style.color = statusColor;
     }
 
     updateStatistics() {

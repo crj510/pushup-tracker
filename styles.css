@@ -164,10 +164,16 @@ h2 {
 }
 
 .annual-target,
-.annual-current {
+.annual-current,
+.annual-on-target {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.target-status {
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
 }
 
 .annual-label {
